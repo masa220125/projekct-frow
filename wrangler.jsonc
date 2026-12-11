@@ -2,5 +2,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "projekct-frow",
   "main": "src/index.js",
-  "compatibility_date": "2026-12-01"
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "CURRENT_PASSCODE": "pf_202612_0914",
+    "NOTE_URL": "https://note.com/masa_ai25",
+    "SECRET_SALT": "salt_984210_projectflow"
+  }
 }

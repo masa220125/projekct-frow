@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT FLOW — メンバー認証</title>
+  <style>
+    :root {
+      --bg: #f5f3ee;
+      --surface: #ffffff;
+      --surface-2: #edeae2;
+      --ink: #1c1b18;
+      --muted: #65625a;
+      --line: #dcd7cc;
+      --accent: #1c1b18;
+      --accent-ink: #ffffff;
+      --danger: #9e2a2b;
+      --danger-bg: #fbeaea;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 1px 2px rgba(28, 27, 24, 0.04), 0 8px 24px rgba(28, 27, 24, 0.04);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .auth-gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+    .auth-card {
+      width: min(440px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 16px;
+    }
+    .auth-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .auth-title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin: 6px 0 4px;
+    }
+    .auth-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .auth-features {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: grid;
+      gap: 4px;
+    }
+    .form-field { display: grid; gap: 5px; }
+    .form-field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    input[type="password"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 15px;
+    }
+    input[type="password"]:focus { outline: none; border-color: var(--ink); }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-radius: var(--radius-sm);
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.14s ease;
+    }
+    button:hover { background: #32302b; }
+    .auth-error {
+      display: none;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #e6bcbc;
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 12.5px;
+    }
+    .auth-note-link {
+      display: block;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .auth-note-link:hover { background: var(--surface-2); }
+  </style>
+</head>
+<body>
+  <section class="auth-gate">
+    <div class="auth-card">
+      <div>
+        <span class="auth-badge">月額メンバー専用</span>
+        <h1 class="auth-title">PROJECT FLOW</h1>
+        <p class="auth-desc">noteメンバー限定記事に記載されている「今月のアクセスパスコード」を入力してください。</p>
+      </div>
+
+      <div class="auth-features">
+        <div>・依頼メール自動読み取り＆ブリーフ一元保存</div>
+        <div>・ワンタップ作業タイマー＆実質時給・赤字診断</div>
+        <div>・源泉徴収／消費税対応の見積書・請求書PDF出力</div>
+      </div>
+
+      <form method="POST" action="/" style="display:grid;gap:12px;">
+        <div class="form-field">
+          <label for="passcode">今月のパスコード</label>
+          <input type="password" id="passcode" name="passcode" placeholder="パスコードを入力" autocomplete="current-password" required />
+        </div>
+        <div class="auth-error" id="errorMsg">
+          パスコードが一致しません。noteのメンバー限定記事で今月の最新パスコードをご確認ください。
+        </div>
+        <button type="submit">ロックを解除して開く</button>
+      </form>
+
+      <!-- ▼ あなたのnote定期購読・メンバーシップURLに変更してください -->
+      <a class="auth-note-link" href="https://note.com/" target="_blank" rel="noopener">
+        パスコードの確認・月額プラン参加はこちら（note） ↗
+      </a>
+    </div>
+  </section>
+
+  <script>
+    // URLに ?error=1 がついている場合（パスワード間違い時）にエラーを表示
+    if (new URLSearchParams(location.search).get("error") === "1") {
+      document.getElementById("errorMsg").style.display = "block";
+    }
+  </script>
+</body>
+</html>
